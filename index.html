@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Маше 9 — Лагерь полукровок</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Маше 9 — приглашение в Лагерь полукровок">
+<meta property="og:title" content="Маше 9 — фото и видео с праздника">
 <meta property="og:image" content="https://ivanlutsenko.github.io/masha-9/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Суббота, 5 декабря, 12:00. Квест в Лагере полукровок. Совиная почта для юных полубогов и волшебников.">
+<meta property="og:description" content="5 декабря, Лагерь полукровок в KazQuest: фото и видео с девятого дня рождения Маши. Спасибо всем героям!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Marck+Script&family=Bad+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=photos1">
+<link rel="stylesheet" href="style.css?v=after1">
 </head>
 <body>
 
@@ -70,7 +70,7 @@
       <path d="M213 102 L203 122 H212 L206 142 L221 116 H211 Z" fill="#e3b75a"/>
     </svg>
     <div class="kicker" data-i18n="kicker">Совиная почта · 05.12</div>
-    <h1 data-i18n-html="h1">Маше исполняется <em>9</em></h1>
+    <h1 data-i18n-html="h1" id="h1">Маше исполняется <em>9</em></h1>
     <svg class="c9" viewBox="0 0 120 110" role="img" aria-label="Созвездие в форме девятки">
       <path d="M78 48 L62 58 L42 52 L36 32 L48 14 L70 12 L82 28 L78 48 L74 74 L60 96 L40 100" fill="none" stroke="#e3b75a" stroke-width="1" opacity=".7"/>
       <g fill="#f2c46a"><circle cx="78" cy="48" r="3"/><circle cx="62" cy="58" r="2.2"/><circle cx="42" cy="52" r="2.6"/><circle cx="36" cy="32" r="2"/><circle cx="48" cy="14" r="2.8"/><circle cx="70" cy="12" r="2.2"/><circle cx="82" cy="28" r="2.6"/><circle cx="74" cy="74" r="2.2"/><circle cx="60" cy="96" r="2.6"/><circle cx="40" cy="100" r="3.2"/></g>
@@ -83,19 +83,20 @@
     <div class="crest"><span data-i18n="crest_l">Лагерь полукровок</span><span data-i18n="crest_r">Домик Гекаты · Хогвартс</span></div>
     <p class="greet" id="greet">Привет, герой!</p>
     <p id="intro">Тебя ждут в Лагере полукровок на девятом дне рождения Маши. Будут квесты, полубоги, волшебники и торт, достойный Олимпа.</p>
-    <p data-i18n="portal">Портал откроется в субботу, 5 декабря, в 12:00 — в KazQuest.</p>
+    <p data-i18n="portal" id="portalP">Портал откроется в субботу, 5 декабря, в 12:00 — в KazQuest.</p>
     <p class="sign">Маша</p>
     <div class="wax" aria-hidden="true">Ω</div>
   </article>
   <a class="btn cta" href="#h-rsvp" id="ctaBtn" data-i18n="cta">Ответить сове ↓</a>
 
-  <section aria-labelledby="h-photos" class="photos" style="margin-top:10px">
+  <section aria-labelledby="h-photos" id="photosSec" hidden style="margin-top:10px">
     <h2 id="h-photos"><span class="gr" data-i18n="photos_gr">Хроники похода</span><span data-i18n="photos_h">Фото и видео с праздника</span></h2>
-    <p data-i18n="photos_p">Спасибо, что были с нами! Квест, пиньята и все герои — в одной папке.</p>
-    <a class="btn" href="https://drive.google.com/drive/folders/1eXB52EL5V8V81iXuzlxqoFvitGbtPTdP" target="_blank" rel="noopener" data-i18n="photos_btn">Открыть фото и видео →</a>
+    <p class="lead" data-i18n="photos_p">Нажми на фото, чтобы открыть его целиком и скачать.</p>
+    <ul class="gallery" id="gallery"></ul>
+    <p class="lead gal-all"><a id="driveAll" target="_blank" rel="noopener" data-i18n="photos_all">Все файлы в Google Drive →</a><br><span data-i18n="photos_all_note">там можно скачать всё одним архивом</span></p>
   </section>
 
-  <section aria-labelledby="h-when" style="margin-top:10px">
+  <section aria-labelledby="h-when" id="whenSec" style="margin-top:10px">
     <h2 id="h-when"><span class="gr" data-i18n="when_gr">Миссия</span><span data-i18n="when_h">Когда и где</span></h2>
     <div class="facts">
       <div class="fact">
@@ -127,7 +128,7 @@
   </section>
 
   <section aria-labelledby="h-route">
-    <h2 id="h-route"><span class="gr" data-i18n="route_gr">Маршрут героя</span><span data-i18n="route_h">Что будет</span></h2>
+    <h2 id="h-route"><span class="gr" data-i18n="route_gr">Маршрут героя</span><span data-i18n="route_h" id="routeH">Что будет</span></h2>
     <ol class="route">
       <li><span class="node">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
@@ -177,7 +178,7 @@
     </form>
   </section>
 
-  <section aria-labelledby="h-wish">
+  <section aria-labelledby="h-wish" id="wishSec">
     <div>
       <h2 id="h-wish" class="with-ico"><svg class="chest" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 18 C4 8 12 4 24 4 S44 8 44 18Z" fill="#a0602a"/><rect x="4" y="18" width="40" height="18" rx="2" fill="#7a4a22"/><path d="M4 18h40M14 4v32M34 4v32" stroke="#e3b75a" stroke-width="2.4"/><rect x="20" y="16" width="8" height="9" rx="1.5" fill="#e3b75a"/></svg><span><span class="gr" data-i18n="wish_gr">Дары для героини</span><span data-i18n="wish_h">Вишлист Маши</span></span></h2>
       <p class="lead" data-i18n="wish_lead">Идеи от Маши — можно подарить и своё. «Подарю это» займёт подарок для остальных, «Отменить» — освободит.</p>
@@ -191,11 +192,22 @@
 
   <footer>
     <svg class="constel" viewBox="0 0 120 60" aria-hidden="true"><path d="M30 14 L48 10 L56 26 L40 32 L30 14 M56 26 L62 50 L82 44 L96 20" fill="none" stroke="#e3b75a" stroke-width=".8" opacity=".6"/><g fill="#f2c46a"><circle cx="30" cy="14" r="2"/><circle cx="48" cy="10" r="2.4"/><circle cx="56" cy="26" r="2"/><circle cx="40" cy="32" r="1.8"/><circle cx="62" cy="50" r="2"/><circle cx="82" cy="44" r="2.2"/><circle cx="96" cy="20" r="2.6"/></g></svg>
-    <span class="hand" data-i18n="footer">До встречи в лагере!</span>
+    <span class="hand" data-i18n="footer" id="footerH">До встречи в лагере!</span>
     <span>Алматы, 2026</span>
     <button type="button" class="reset" id="resetBtn" data-i18n="reset">Запечатать письмо обратно</button>
   </footer>
 </div>
+
+<dialog id="lb" class="lb" aria-label="Фото">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount"></span>
+    <a class="btn small" id="lbDl" target="_blank" rel="noopener" data-i18n="gal_dl">Скачать</a>
+    <button type="button" class="lb-x" id="lbClose" data-i18n-aria="gal_close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="lb-stage" id="lbStage"></div>
+  <button type="button" class="lb-nav prev" id="lbPrev" data-i18n-aria="gal_prev" aria-label="Назад">‹</button>
+  <button type="button" class="lb-nav next" id="lbNext" data-i18n-aria="gal_next" aria-label="Дальше">›</button>
+</dialog>
 
 <dialog id="giftDlg">
   <form method="dialog" id="giftForm">
@@ -213,10 +225,10 @@
   </form>
 </dialog>
 
-<script src="config.js?v=photos1"></script>
-<script src="api.js?v=photos1"></script>
-<script src="i18n.js?v=photos1"></script>
-<script src="gender.js?v=photos1"></script>
+<script src="config.js?v=after1"></script>
+<script src="api.js?v=after1"></script>
+<script src="i18n.js?v=after1"></script>
+<script src="gender.js?v=after1"></script>
 <script>
 const P = window.PARTY;
 const T = (k, v) => I18N.t(k, v);
@@ -244,6 +256,18 @@ const many = GS.length > 1;
 const guest = GS.map(x => x.name).join(" и ");            // для таблицы — всегда по-русски
 const guestShown = voc => I18N.names(GS, voc);            // для экрана — на языке сайта
 const FAM = guest.toLowerCase().replace(/ё/g, "е") === "семья";   // семейная ссылка #Семья: без ответа сове, подарки можно отмечать
+
+/* праздник прошёл: тексты «после», галерея вместо «Когда и где», ответа сове и вишлиста */
+const OVER = !!P.over;
+if (OVER){
+  document.body.classList.add("over");
+  $("photosSec").hidden = false;
+  $("h1").dataset.i18nHtml = "h1_after";
+  $("portalP").dataset.i18n = "portal_after";
+  $("ctaBtn").dataset.i18n = "cta_after"; $("ctaBtn").href = "#h-photos";
+  $("routeH").dataset.i18n = "route_h_after";
+  $("footerH").dataset.i18n = "footer_after";
+}
 
 function renderStatic(){
   $("dateVal").textContent = T("date_text");
@@ -278,6 +302,12 @@ function renderStatic(){
     $("childField").hidden = true;
   }
   else { $("greet").textContent = T("greet"); $("intro").textContent = T("intro"); $("rsvpTitle").textContent = T("rsvp_h"); }
+  if (OVER){
+    $("intro").textContent = FAM ? T("intro_after_fam") : many ? T("intro_after_pl") : guest ? T(Gender.pick(G.g, "intro_after_m", "intro_after_f", "intro_after")) : T("intro_after");
+    $("ctaBtn").textContent = T("cta_after");
+    $("driveAll").href = P.driveFolder;
+    renderGallery();
+  }
   $("demoNote").hidden = !API.isDemo();
   renderKids(); showSaved();
   document.querySelectorAll(".lang-switch button").forEach(b => b.setAttribute("aria-current", b.dataset.lang === I18N.lang ? "true" : "false"));
@@ -439,6 +469,69 @@ async function release(g, btn){
   } catch { wishMsg(T("net_err")); btn.disabled = false; }
 }
 
+/* галерея: файлы из папки Google Drive (доступ «по ссылке») */
+const DRV = {
+  thumb: (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`,
+  img: (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`,
+  video: id => `https://drive.google.com/file/d/${id}/preview`,
+  dl: id => `https://drive.google.com/uc?export=download&id=${id}`
+};
+function driveImg(img, m, w){       // два адреса Drive: если один не отдал картинку — пробуем другой
+  img.src = DRV.thumb(m.id, w);
+  img.onerror = () => { if (img.dataset.alt) { img.onerror = null; img.closest(".g-item, .lb-stage")?.classList.add("noimg"); return; } img.dataset.alt = 1; img.src = DRV.img(m.id, w); };
+}
+let galBuilt = false;
+function renderGallery(){
+  const ul = $("gallery"), media = P.media || [];
+  if (!galBuilt){
+    ul.innerHTML = "";
+    media.forEach((m, i) => {
+      const li = document.createElement("li"); li.className = "g-item" + (m.video ? " vid" : "");
+      const b = document.createElement("button"); b.type = "button";
+      const img = document.createElement("img"); img.loading = i < 4 ? "eager" : "lazy"; img.decoding = "async"; img.alt = "";
+      driveImg(img, m, i === 0 ? 1000 : 500);
+      b.appendChild(img);
+      if (m.video){ const pl = document.createElement("span"); pl.className = "play"; pl.setAttribute("aria-hidden", "true"); b.appendChild(pl); }
+      b.onclick = () => openLb(i);
+      li.appendChild(b); ul.appendChild(li);
+    });
+    galBuilt = true;
+  }
+  [...ul.querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-label", T(media[i].video ? "gal_open_v" : "gal_open") + " " + (i + 1)));
+}
+let lbAt = 0;
+function showLb(i){
+  const media = P.media, n = media.length; lbAt = (i + n) % n;
+  const m = media[lbAt], st = $("lbStage");
+  st.innerHTML = ""; st.classList.remove("noimg", "v");
+  if (m.video){
+    st.classList.add("v");
+    const f = document.createElement("iframe");
+    f.src = DRV.video(m.id); f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = T("gal_video");
+    st.appendChild(f);
+    const fit = () => { const W = st.clientWidth - 16, H = st.clientHeight - 16, r = (m.w || 16) / (m.h || 9);
+      const w = Math.min(W, H * r); f.style.width = w + "px"; f.style.height = (w / r) + "px"; };
+    requestAnimationFrame(fit); f.onload = fit;
+  } else {
+    const img = document.createElement("img"); img.alt = T("gal_open") + " " + (lbAt + 1);
+    driveImg(img, m, 2000); st.appendChild(img);
+  }
+  $("lbCount").textContent = (lbAt + 1) + " / " + n;
+  $("lbDl").href = DRV.dl(m.id);
+  $("lbPrev").hidden = $("lbNext").hidden = n < 2;
+}
+function openLb(i){ showLb(i); $("lb").showModal(); }
+$("lbPrev").onclick = () => showLb(lbAt - 1);
+$("lbNext").onclick = () => showLb(lbAt + 1);
+$("lbClose").onclick = () => $("lb").close();
+$("lb").addEventListener("close", () => { $("lbStage").innerHTML = ""; });       // остановить видео
+$("lb").addEventListener("click", e => { if (e.target === $("lb") || e.target === $("lbStage")) $("lb").close(); });
+$("lb").addEventListener("keydown", e => { if (e.key === "ArrowLeft") showLb(lbAt - 1); if (e.key === "ArrowRight") showLb(lbAt + 1); });
+{ let x0 = null;
+  $("lbStage").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $("lbStage").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) showLb(lbAt + (dx < 0 ? 1 : -1)); });
+}
+
 /* RSVP */
 const kidChecked = GS.map(() => true);
 function renderKids(){
@@ -465,7 +558,7 @@ $("resetBtn").addEventListener("click", () => {
   location.replace(location.pathname + (RAW ? "#" + encodeURIComponent(RAW) : ""));
   location.reload();
 });
-$("ctaBtn").addEventListener("click", e => { e.preventDefault(); $(FAM ? "h-wish" : "h-rsvp").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); });
+$("ctaBtn").addEventListener("click", e => { e.preventDefault(); $(OVER ? "h-photos" : FAM ? "h-wish" : "h-rsvp").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); });
 const rsvpKey = "masha9.rsvp." + (guest || "-");
 function showSaved(){
   const r = store.get(rsvpKey, null); if (!r) return;
@@ -575,7 +668,7 @@ if (savedLang && ["ru", "uk", "kk"].includes(savedLang)){
   $("envScreen").style.transition = "none"; $("envScreen").classList.add("gone"); $("env").classList.add("open");
   $("langSwitch").hidden = false;
 }
-renderStatic(); renderWishes(); load();
+renderStatic(); renderWishes(); if (!OVER) load();
 </script>
 </body>
 </html>
