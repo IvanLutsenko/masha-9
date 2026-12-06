@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Marck+Script&family=Bad+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=after4">
+<link rel="stylesheet" href="style.css?v=after5">
 </head>
 <body>
 
@@ -225,10 +225,10 @@
   </form>
 </dialog>
 
-<script src="config.js?v=after4"></script>
-<script src="api.js?v=after4"></script>
-<script src="i18n.js?v=after4"></script>
-<script src="gender.js?v=after4"></script>
+<script src="config.js?v=after5"></script>
+<script src="api.js?v=after5"></script>
+<script src="i18n.js?v=after5"></script>
+<script src="gender.js?v=after5"></script>
 <script>
 const P = window.PARTY;
 const T = (k, v) => I18N.t(k, v);
@@ -501,6 +501,36 @@ function renderGallery(){
   }
   [...ul.querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-label", T(media[i].video ? "gal_open_v" : "gal_open") + " " + (i + 1)));
 }
+
+/* свои кнопки видео — под кадром, а не поверх него */
+const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+function vbar(v){
+  const bar = document.createElement("div"); bar.className = "vbar";
+  bar.innerHTML = '<button type="button" class="vb-play"></button><input type="range" class="vb-seek" min="0" max="1000" value="0"><span class="vb-time">0:00 / 0:00</span><button type="button" class="vb-mute"></button><button type="button" class="vb-fs"></button>';
+  const [play, seek, time, mute, fs] = bar.children;
+  const ico = { play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+    vol: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    mute: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2"/></svg>',
+    fs: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>' };
+  const sync = () => {
+    play.innerHTML = v.paused ? ico.play : ico.pause; play.setAttribute("aria-label", T(v.paused ? "v_play" : "v_pause"));
+    mute.innerHTML = v.muted ? ico.mute : ico.vol; mute.setAttribute("aria-label", T(v.muted ? "v_unmute" : "v_mute"));
+  };
+  fs.innerHTML = ico.fs; fs.setAttribute("aria-label", T("v_fs")); seek.setAttribute("aria-label", T("v_seek"));
+  const toggle = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
+  play.onclick = toggle; v.onclick = toggle;
+  mute.onclick = () => { v.muted = !v.muted; sync(); };
+  fs.onclick = () => { const r = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (r) r.call(v); };
+  let dragging = false;
+  seek.oninput = () => { dragging = true; if (v.duration) time.textContent = fmt(seek.value / 1000 * v.duration) + " / " + fmt(v.duration); };
+  seek.onchange = () => { if (v.duration) v.currentTime = seek.value / 1000 * v.duration; dragging = false; };
+  const tick = () => { if (!dragging && v.duration){ seek.value = Math.round(v.currentTime / v.duration * 1000); time.textContent = fmt(v.currentTime) + " / " + fmt(v.duration); } seek.style.setProperty("--p", seek.value / 10 + "%"); };
+  ["play", "pause", "volumechange"].forEach(e => v.addEventListener(e, sync));
+  ["timeupdate", "loadedmetadata", "durationchange"].forEach(e => v.addEventListener(e, tick));
+  v.addEventListener("ended", () => { v.currentTime = 0; sync(); });
+  sync();
+  return bar;
+}
 let lbAt = 0;
 function showLb(i){
   const media = P.media, n = media.length; lbAt = (i + n) % n;
@@ -510,17 +540,18 @@ function showLb(i){
     st.classList.add("v");
     const r = (m.w || 16) / (m.h || 9);
     const box = document.createElement("div"); box.className = "lb-vbox";
-    const fit = el => () => { const W = st.clientWidth - 16, H = st.clientHeight - 56, w = Math.min(W, H * r); el.style.width = w + "px"; el.style.height = (w / r) + "px"; };
+    const fit = el => () => { const W = st.clientWidth - 16, H = st.clientHeight - 110, w = Math.min(W, H * r); el.style.width = w + "px"; el.style.height = (w / r) + "px"; };
     // 1) обычный <video> прямо из Drive; 2) если не играет — встроенный плеер Drive; 3) всегда есть ссылка «Открыть в Google Drive»
     const v = document.createElement("video");
-    v.controls = true; v.playsInline = true; v.preload = "metadata"; v.poster = DRV.thumb(m.id, 1000);
+    v.playsInline = true; v.preload = "metadata"; v.poster = DRV.thumb(m.id, 1000);
     v.src = DRV.stream(m.id);
+    const bar = vbar(v);
     v.onerror = () => {
       const f = document.createElement("iframe");
       f.src = DRV.video(m.id); f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = T("gal_video");
-      v.replaceWith(f); requestAnimationFrame(fit(f));
+      v.replaceWith(f); bar.remove(); requestAnimationFrame(fit(f));
     };
-    box.appendChild(v);
+    box.appendChild(v); box.appendChild(bar);
     const a = document.createElement("a"); a.className = "lb-open"; a.href = DRV.view(m.id); a.target = "_blank"; a.rel = "noopener"; a.textContent = T("gal_open_drive");
     box.appendChild(a);
     st.appendChild(box);

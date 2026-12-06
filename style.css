@@ -357,3 +357,13 @@ footer .reset{margin:10px auto 0;background:none;border:0;color:var(--muted);fon
 .lb-vbox{display:flex;flex-direction:column;align-items:center;gap:10px}
 .lb-vbox video,.lb-vbox iframe{border:0;border-radius:6px;background:#000}
 .lb-open{color:var(--gold);font-family:var(--f-display);font-weight:700;font-size:16px}
+.lb-vbox video{cursor:pointer}
+.vbar{display:flex;align-items:center;gap:6px;width:100%;max-width:520px;padding:0 2px}
+.vbar button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--parch);flex:none}
+.vbar button:focus-visible{outline:3px solid var(--gold)}
+.vbar svg{width:22px;height:22px;fill:currentColor}
+.vbar .vb-play{background:var(--camp);color:var(--sky)}
+.vb-time{font-family:var(--f-display);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vb-seek{flex:1;min-width:60px;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(to right,var(--gold) var(--p,0%),#ffffff33 var(--p,0%));cursor:pointer}
+.vb-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--parch);border:0}
+.vb-seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--parch);border:0}
