@@ -15,18 +15,22 @@ window.PARTY = {
   over: true,
   // Фото и видео лежат в папке Google Drive (доступ «по ссылке»), в репо их не кладём — репо публичное.
   // Новый файл: загрузить в папку, взять id из ссылки …/file/d/<id>/view и добавить строку сюда.
+  // orig: id оригинала в той же папке — тогда «Скачать» отдаёт его, а смотрим сжатую копию (id).
   driveFolder: "https://drive.google.com/drive/folders/1eXB52EL5V8V81iXuzlxqoFvitGbtPTdP",
   media: [
     { id: "1KONRp4wQ9geXzRuUNfZ_OqdDmUWNgVWM", w: 4, h: 3 },               // все вместе у KazQuest
     { id: "1xvAVGywlS9tFmD2xumo419CLkcIcvFAv", w: 4, h: 3 },
     { id: "18AcYccsySffGVJdLnfivINlqjhYZCqoC", w: 4, h: 3 },
     { id: "1VFJHJn1jRvf8b5iEJHVT8jxoZMwCLd3b", w: 16, h: 9, video: true },  // видео, 7 с
+    { id: "17jizhzzzoNwdfpGyhni7RXmCf7aBqJyb", w: 9, h: 16, video: true, orig: "" },  // видео, 29 с (сжато; оригинал 1000132917.mp4)
+    { id: "1S64cMK6AI8oaXQ_lvjmTEoEmOxKOgGR8", w: 9, h: 16, video: true, orig: "" },  // видео, 51 с (сжато; оригинал 1000132918.mp4)
     { id: "1bY4mSlqlinCKSru9L_fsljcD4BVpFW10", w: 3, h: 4 },               // квест «Гарри Поттер»
     { id: "1WrHESrA04hOJzs3kTnws_tYxKLpRj18y", w: 3, h: 4 },               // пиньята
     { id: "1kDhyr9mY7ZM1nd3G8wA5_URWYIif-a0h", w: 3, h: 4 },
     { id: "1SZyJ3pUgpZMgwPOiG6GuiUyR2miKM7xK", w: 3, h: 4 },
     { id: "1MJ1kFfv0nPGZzhGAcEBZjXYEuqbuysRL", w: 3, h: 4 },
-    { id: "12gnIYHXtQysW9l1ynDsNiONzPV8d29z6", w: 3, h: 4 }
+    { id: "12gnIYHXtQysW9l1ynDsNiONzPV8d29z6", w: 3, h: 4 },
+    { id: "1cnHR6fnzxZh75fqwHDc98OTaWycsK5eG", w: 9, h: 16, video: true, orig: "" }   // видео, 43 с (сжато; оригинал 1000132925.mp4)
   ],
 
   // kaspi: ссылка на товар (https://kaspi.kz/shop/p/...) или поисковый запрос — тогда «Искать на Kaspi»
