@@ -21,9 +21,26 @@ const MAX_PIN_FAILS = 5;             // потом блокировка на 15 
 function doGet(e) {
   const p = e.parameter || {};
   if (p.action === 'state') return json_(publicState_(p.who));
+  if (p.action === 'media') return json_(media_(p.id));
   if (p.action === 'admin') return checkPin_(p.pin) ? json_(adminState_()) : json_({ ok: false, error: pinLocked_() ? 'locked' : 'pin' });
   return json_({ ok: false, error: 'unknown action' });
 }
+
+// Видео для галереи: Drive не даёт проигрывать файлы прямо на сайте, поэтому отдаём их отсюда (base64).
+// Только файлы из папки с фото и видео праздника и не больше 20 МБ.
+const MEDIA_FOLDER = '1eXB52EL5V8V81iXuzlxqoFvitGbtPTdP';
+function media_(id) {
+  if (!/^[\w-]{20,80}$/.test(id || '')) return { ok: false, error: 'bad id' };
+  let f;
+  try { f = DriveApp.getFileById(id); } catch (_) { return { ok: false, error: 'not found' }; }
+  let inFolder = false;
+  for (const it = f.getParents(); it.hasNext();) if (it.next().getId() === MEDIA_FOLDER) inFolder = true;
+  if (!inFolder || f.isTrashed()) return { ok: false, error: 'not found' };
+  if (f.getSize() > 20 * 1024 * 1024) return { ok: false, error: 'too big' };
+  return { ok: true, mime: f.getMimeType(), data: Utilities.base64Encode(f.getBlob().getBytes()) };
+}
+// Запустить один раз в редакторе после деплоя — Google спросит доступ к Drive (только чтение).
+function authorizeDrive() { DriveApp.getFolderById(MEDIA_FOLDER).getName(); }
 
 function doPost(e) {
   let b;

@@ -367,3 +367,5 @@ footer .reset{margin:10px auto 0;background:none;border:0;color:var(--muted);fon
 .vb-seek{flex:1;min-width:60px;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(to right,var(--gold) var(--p,0%),#ffffff33 var(--p,0%));cursor:pointer}
 .vb-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--parch);border:0}
 .vb-seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--parch);border:0}
+.vbar.off{opacity:.35;pointer-events:none}
+.lb-load{margin:0;color:var(--muted);font-family:var(--f-display);font-size:15px}

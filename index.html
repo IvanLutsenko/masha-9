@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Marck+Script&family=Bad+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=after5">
+<link rel="stylesheet" href="style.css?v=after6">
 </head>
 <body>
 
@@ -225,10 +225,10 @@
   </form>
 </dialog>
 
-<script src="config.js?v=after5"></script>
-<script src="api.js?v=after5"></script>
-<script src="i18n.js?v=after5"></script>
-<script src="gender.js?v=after5"></script>
+<script src="config.js?v=after6"></script>
+<script src="api.js?v=after6"></script>
+<script src="i18n.js?v=after6"></script>
+<script src="gender.js?v=after6"></script>
 <script>
 const P = window.PARTY;
 const T = (k, v) => I18N.t(k, v);
@@ -475,7 +475,6 @@ const DRV = {
   img: (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`,
   video: id => `https://drive.google.com/file/d/${id}/preview`,
   view: id => `https://drive.google.com/file/d/${id}/view`,
-  stream: id => `https://drive.usercontent.google.com/download?id=${id}&export=download`,
   dl: id => `https://drive.google.com/uc?export=download&id=${id}`
 };
 function driveImg(img, m, w){       // два адреса Drive: если один не отдал картинку — пробуем другой
@@ -531,6 +530,14 @@ function vbar(v){
   sync();
   return bar;
 }
+const vCache = {};
+function videoUrl(id){        // файл целиком через бэкенд → blob: URL; повторно не качаем
+  return vCache[id] = vCache[id] || API.get({ action: "media", id }).then(async r => {
+    if (!r || !r.ok || !r.data) throw new Error(r && r.error || "no data");
+    const blob = await (await fetch("data:" + (r.mime || "video/mp4") + ";base64," + r.data)).blob();
+    return URL.createObjectURL(blob);
+  }).catch(e => { delete vCache[id]; throw e; });
+}
 let lbAt = 0;
 function showLb(i){
   const media = P.media, n = media.length; lbAt = (i + n) % n;
@@ -543,15 +550,20 @@ function showLb(i){
     const fit = el => () => { const W = st.clientWidth - 16, H = st.clientHeight - 110, w = Math.min(W, H * r); el.style.width = w + "px"; el.style.height = (w / r) + "px"; };
     // 1) обычный <video> прямо из Drive; 2) если не играет — встроенный плеер Drive; 3) всегда есть ссылка «Открыть в Google Drive»
     const v = document.createElement("video");
-    v.playsInline = true; v.preload = "metadata"; v.poster = DRV.thumb(m.id, 1000);
-    v.src = DRV.stream(m.id);
+    v.playsInline = true; v.preload = "auto"; v.poster = DRV.thumb(m.id, 1000);
     const bar = vbar(v);
-    v.onerror = () => {
+    const note = document.createElement("p"); note.className = "lb-load"; note.textContent = T("v_loading");
+    // Drive не даёт играть файл прямо на сайте — берём его через наш Apps Script; не вышло — встроенный плеер Drive
+    const fallback = () => {
+      if (!v.isConnected) return;
       const f = document.createElement("iframe");
       f.src = DRV.video(m.id); f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = T("gal_video");
-      v.replaceWith(f); bar.remove(); requestAnimationFrame(fit(f));
+      v.replaceWith(f); bar.remove(); note.remove(); requestAnimationFrame(fit(f));
     };
-    box.appendChild(v); box.appendChild(bar);
+    v.onerror = fallback;
+    videoUrl(m.id).then(u => { if (!v.isConnected) return; v.src = u; note.remove(); bar.classList.remove("off"); }).catch(fallback);
+    bar.classList.add("off");
+    box.appendChild(v); box.appendChild(note); box.appendChild(bar);
     const a = document.createElement("a"); a.className = "lb-open"; a.href = DRV.view(m.id); a.target = "_blank"; a.rel = "noopener"; a.textContent = T("gal_open_drive");
     box.appendChild(a);
     st.appendChild(box);
