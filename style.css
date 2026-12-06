@@ -354,3 +354,6 @@ footer .reset{margin:10px auto 0;background:none;border:0;color:var(--muted);fon
 .lb-nav:focus-visible{outline:3px solid var(--gold)}
 .lb-nav[hidden]{display:none}
 @media (min-width:700px){.gallery{grid-template-columns:repeat(4,1fr)}.g-item:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:1}}
+.lb-vbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb-vbox video,.lb-vbox iframe{border:0;border-radius:6px;background:#000}
+.lb-open{color:var(--gold);font-family:var(--f-display);font-weight:700;font-size:16px}
