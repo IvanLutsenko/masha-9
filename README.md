@@ -1,24 +1,24 @@
-# Маше 9 — приглашение в Лагерь полукровок
+# Masha turns 9 — an invitation to Camp Half-Blood
 
-Статика (GitHub Pages) + бэкенд на Google Apps Script над Google-таблицей.
+A static site (GitHub Pages) with a Google Apps Script backend on top of a Google Sheet.
 
-- `index.html` — приглашение, RSVP, вишлист с бронью. Именная ссылка: `…/#Соня`.
-- `admin.html` — штаб для родителей (по PIN): регистрации, кто что дарит, «Освободить».
-- `config.js` — URL бэкенда, время, место, список подарков и ссылки на Kaspi.
-- `apps-script/Code.gs` — бэкенд.
+- `index.html` — the invitation, RSVP and a wishlist where guests reserve gifts. Personal link: `…/#Name`.
+- `admin.html` — the parents' HQ (behind a PIN): sign-ups, who gives what, and a button that frees a gift.
+- `config.js` — backend URL, time, place, gift list and Kaspi links.
+- `apps-script/Code.gs` — the backend.
 
-Без `scriptUrl` сайт работает в демо-режиме (ничего не сохраняет).
+Without `scriptUrl` the site runs in demo mode and saves nothing.
 
-## Бэкенд
-Apps Script, привязанный к Google-таблице, деплой через clasp из папки с `Code.gs`, `appsscript.json` и `Secrets.gs`.
+## Backend
+An Apps Script bound to the Google Sheet, deployed with clasp from a folder with `Code.gs`, `appsscript.json` and `Secrets.gs`.
 
-1. `Secrets.gs` (не в git): `const ADMIN_PIN = '…';` — без него админка не откроется.
-2. `clasp push -f && clasp update-deployment <deploymentId>` — URL веб-приложения не меняется.
-3. В `appsscript.json` должен быть блок `webapp` (`ANYONE_ANONYMOUS`, `USER_DEPLOYING`).
-4. Новый подарок в `config.js` → добавить его id в `ALLOWED_IDS` в `Code.gs` и передеплоить.
+1. `Secrets.gs` (not in git): `const ADMIN_PIN = '…';` — the admin page does not open without it.
+2. `clasp push -f && clasp update-deployment <deploymentId>` — the web app URL stays the same.
+3. `appsscript.json` must have a `webapp` block (`ANYONE_ANONYMOUS`, `USER_DEPLOYING`).
+4. New gift in `config.js` → add its id to `ALLOWED_IDS` in `Code.gs` and redeploy.
 
-Защита: брони только для id из `ALLOWED_IDS`, не больше 20 броней за 10 минут, PIN блокируется на 15 минут после 5 неверных попыток.
+Protection: only ids from `ALLOWED_IDS` can be reserved, at most 20 reservations in 10 minutes, and the PIN locks for 15 minutes after 5 wrong attempts.
 
-## Что видно публично
-Только какие подарки заняты (без имён). Имена, телефоны и комментарии — только в таблице и в `admin.html` по PIN.
-Список гостей в репозитории не хранится: имя берётся из ссылки (`#Соня`, `#Прохор+Вера`).
+## What is public
+Only which gifts are taken, without names. Names, phone numbers and comments are kept in the sheet and shown in `admin.html` behind the PIN.
+The guest list is not stored in the repository: the name comes from the link (`#Name`, `#Name1+Name2`).
